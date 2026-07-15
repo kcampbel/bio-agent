@@ -52,9 +52,12 @@ lookup_gene("BRCA1", "human")   # wrong species format
 # {'status': 'malformed_input', 'message': "'human' is not a valid species slug ..."}
 ```
 
-## Run the agent (needs `ANTHROPIC_API_KEY`)
+## Run the agent (needs the `agent` extra + `ANTHROPIC_API_KEY`)
+
+The `anthropic` SDK is an optional dependency, so install the `agent` extra first (the tools, tests, and dossier all work without it):
 
 ```bash
+pip install -e ".[agent]"                  # installs the anthropic SDK
 export ANTHROPIC_API_KEY=sk-...
 export BIO_AGENT_MODEL=claude-sonnet-5     # or whichever model you have access to
 python -m bio_agent.agent "What is protein P04637, and where is BRCA1 in the human genome?"
