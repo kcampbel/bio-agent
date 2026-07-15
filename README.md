@@ -4,8 +4,6 @@ An agentic interface to biological databases — **UniProt**, **Ensembl**, and *
 
 An LLM answers a natural-language question by calling small, validated tools. The tools never let the model fabricate a fact about a gene or protein: every query is validated *before* it hits the network, and every response comes back as a structured envelope (`ok` / `not_found` / `malformed_input` / `upstream_error`) that the model has to account for.
 
-> Built as a focused demonstration of the pattern behind AI-for-biology tooling: turning messy scientific data sources into agent-usable tools, and being deliberate about where those tools break down.
-
 ## Why this exists
 
 Biological database queries fail in quiet, characteristic ways, and a naive agent will rationalize right past them:
@@ -82,7 +80,7 @@ gene_common_name_species        malformed_input malformed_input PASS
 12/12 passed (100%)
 ```
 
-CI (`.github/workflows/ci.yml`) runs both on Python 3.9 / 3.11 / 3.12.
+CI (`.github/workflows/ci.yml`) runs on Python 3.9 / 3.11 / 3.12.
 
 ## Drug-target dossier mode
 
