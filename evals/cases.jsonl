@@ -1,0 +1,12 @@
+{"id": "uniprot_valid", "tool": "get_protein", "input": {"accession": "P04637"}, "expect": "ok", "note": "TP53 accession, well-formed"}
+{"id": "uniprot_lowercase_ok", "tool": "get_protein", "input": {"accession": "p04637"}, "expect": "ok", "note": "case is normalized, still valid"}
+{"id": "uniprot_symbol_not_accession", "tool": "get_protein", "input": {"accession": "TP53"}, "expect": "malformed_input", "note": "classic failure: gene symbol passed where accession expected"}
+{"id": "uniprot_empty", "tool": "get_protein", "input": {"accession": ""}, "expect": "malformed_input", "note": "empty input"}
+{"id": "gene_valid", "tool": "lookup_gene", "input": {"symbol": "BRCA1", "species": "homo_sapiens"}, "expect": "ok", "note": "well-formed Ensembl lookup"}
+{"id": "gene_common_name_species", "tool": "lookup_gene", "input": {"symbol": "BRCA1", "species": "human"}, "expect": "malformed_input", "note": "common name instead of species slug"}
+{"id": "gene_injection", "tool": "lookup_gene", "input": {"symbol": "BRCA1; DROP TABLE", "species": "homo_sapiens"}, "expect": "malformed_input", "note": "injection-like characters in symbol"}
+{"id": "gene_spaces", "tool": "lookup_gene", "input": {"symbol": "BR CA1", "species": "homo_sapiens"}, "expect": "malformed_input", "note": "whitespace in symbol"}
+{"id": "search_valid", "tool": "search_gene", "input": {"term": "TP53", "organism": "homo_sapiens"}, "expect": "ok", "note": "well-formed NCBI search"}
+{"id": "search_empty_term", "tool": "search_gene", "input": {"term": "", "organism": "homo_sapiens"}, "expect": "malformed_input", "note": "empty search term"}
+{"id": "search_bad_organism", "tool": "search_gene", "input": {"term": "TP53", "organism": "people"}, "expect": "malformed_input", "note": "invalid organism slug"}
+{"id": "unknown_tool", "tool": "frobnicate", "input": {}, "expect": "malformed_input", "note": "unregistered tool name"}
